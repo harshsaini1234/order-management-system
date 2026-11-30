@@ -1,9 +1,11 @@
 package com.microserice.order_service.service;
 
+import com.microserice.order_service.client.ProductClient;
 import com.microserice.order_service.dto.Request.OrderItemRequest;
 import com.microserice.order_service.dto.Request.OrderRequest;
 import com.microserice.order_service.dto.Response.OrderItemResponse;
 import com.microserice.order_service.dto.Response.OrderResponse;
+import com.microserice.order_service.dto.Response.ProductResponse;
 import com.microserice.order_service.entity.Order;
 import com.microserice.order_service.entity.OrderItem;
 import com.microserice.order_service.enums.OrderStatus;
@@ -25,6 +27,7 @@ import java.util.List;
 public class OrderService {
 
     private final OrderRepository orderRepository;
+    private final ProductClient productClient;
 
     @Transactional
     public OrderResponse createOrder(OrderRequest request){
@@ -36,12 +39,17 @@ public class OrderService {
         BigDecimal totalAmount = BigDecimal.ZERO;
 
         for (OrderItemRequest itemRequest: request.items()){
+
+            ProductResponse product = productClient.getProductById(itemRequest.productId());
+
             OrderItem item = new OrderItem();
             item.setProductId(itemRequest.productId());
             item.setQuantity(itemRequest.quantity());
-            item.setUnitPrice(itemRequest.unitPrice());
-            BigDecimal lineTotal = itemRequest.unitPrice()
-                    .multiply(BigDecimal.valueOf(itemRequest.quantity()));
+            // changes when applied RestClient
+//            item.setUnitPrice(itemRequest.unitPrice());
+            BigDecimal unitPrice = product.price();
+            BigDecimal lineTotal = unitPrice.multiply(BigDecimal.valueOf(itemRequest.quantity()));
+            item.setUnitPrice(unitPrice);
             item.setLineTotal(lineTotal);
             order.addItem(item);
 
