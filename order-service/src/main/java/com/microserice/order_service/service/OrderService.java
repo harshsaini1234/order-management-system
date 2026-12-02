@@ -1,6 +1,8 @@
 package com.microserice.order_service.service;
 
-import com.microserice.order_service.client.ProductClient;
+import com.microserice.order_service.client.ProductFeignClient;
+//import com.microserice.order_service.client.ProductRestClient;
+import com.microserice.order_service.client.ProductRestClient;
 import com.microserice.order_service.dto.Request.OrderItemRequest;
 import com.microserice.order_service.dto.Request.OrderRequest;
 import com.microserice.order_service.dto.Response.OrderItemResponse;
@@ -12,8 +14,6 @@ import com.microserice.order_service.enums.OrderStatus;
 import com.microserice.order_service.exception.OrderNotFoundException;
 import com.microserice.order_service.respository.OrderRepository;
 import lombok.RequiredArgsConstructor;
-import org.apache.coyote.Response;
-import org.aspectj.weaver.ast.Or;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,7 +27,8 @@ import java.util.List;
 public class OrderService {
 
     private final OrderRepository orderRepository;
-    private final ProductClient productClient;
+    private final ProductRestClient productRestClient;
+    private final ProductFeignClient productFeignClient;
 
     @Transactional
     public OrderResponse createOrder(OrderRequest request){
@@ -40,7 +41,7 @@ public class OrderService {
 
         for (OrderItemRequest itemRequest: request.items()){
 
-            ProductResponse product = productClient.getProductById(itemRequest.productId());
+            ProductResponse product = productFeignClient.getProductById(itemRequest.productId());
 
             OrderItem item = new OrderItem();
             item.setProductId(itemRequest.productId());
