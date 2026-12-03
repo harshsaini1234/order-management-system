@@ -2,7 +2,6 @@ package com.microserice.order_service.service;
 
 import com.microserice.order_service.client.ProductFeignClient;
 //import com.microserice.order_service.client.ProductRestClient;
-import com.microserice.order_service.client.ProductRestClient;
 import com.microserice.order_service.dto.Request.OrderItemRequest;
 import com.microserice.order_service.dto.Request.OrderRequest;
 import com.microserice.order_service.dto.Response.OrderItemResponse;
@@ -27,7 +26,7 @@ import java.util.List;
 public class OrderService {
 
     private final OrderRepository orderRepository;
-    private final ProductRestClient productRestClient;
+//    private final ProductRestClient productRestClient;
     private final ProductFeignClient productFeignClient;
 
     @Transactional
