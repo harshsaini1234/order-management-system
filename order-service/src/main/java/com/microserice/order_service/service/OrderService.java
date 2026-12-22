@@ -27,7 +27,7 @@ public class OrderService {
 
     private final OrderRepository orderRepository;
 //    private final ProductRestClient productRestClient;
-    private final ProductFeignClient productFeignClient;
+    private final ProductIntegrationService productIntegrationService;
 
     @Transactional
     public OrderResponse createOrder(OrderRequest request){
@@ -40,7 +40,7 @@ public class OrderService {
 
         for (OrderItemRequest itemRequest: request.items()){
 
-            ProductResponse product = productFeignClient.getProductById(itemRequest.productId());
+            ProductResponse product = productIntegrationService.getProductById(itemRequest.productId());
 
             OrderItem item = new OrderItem();
             item.setProductId(itemRequest.productId());
