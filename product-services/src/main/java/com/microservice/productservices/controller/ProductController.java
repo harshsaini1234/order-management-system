@@ -32,7 +32,8 @@ public class ProductController {
 
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProductResponse> getProductByIdf(@PathVariable Long id){
+    public ResponseEntity<ProductResponse> getProductById(@PathVariable Long id){ // before - getProductByIdf , After - getProductById
+
         return  ResponseEntity.ok(productService.getProductById(id));
     }
 

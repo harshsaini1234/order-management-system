@@ -40,7 +40,7 @@ public class OrderService {
 
         for (OrderItemRequest itemRequest: request.items()){
 
-            ProductResponse product = productIntegrationService.getProductById(itemRequest.productId());
+            ProductResponse product = productIntegrationService.getProductById(itemRequest.productId()).join();
 
             OrderItem item = new OrderItem();
             item.setProductId(itemRequest.productId());
