@@ -56,7 +56,7 @@ public class GatewaySecurityConfig {
                         .pathMatchers(HttpMethod.GET,"/api/users","/api/users/**").hasAnyRole("USER","ADMIN")
                         .pathMatchers("/api/users/**").hasRole("ADMIN")
 
-                        // PRODUCT SERVICE
+                        // PRODUCT SERVICES
                         .pathMatchers(HttpMethod.GET,"/api/products","/api/products/**").hasAnyRole("USER","ADMIN")
                         .pathMatchers("/api/products/**").hasRole("ADMIN")
 
